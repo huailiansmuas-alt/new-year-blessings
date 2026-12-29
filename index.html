@@ -6,9 +6,10 @@
   <title>Happy New Year Blessing</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d); color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
-    .card { background: white; padding: 40px 30px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 480px; width: 100%; text-align: center; }
-    h1 { color: #b21f1f; font-size: 24px; margin-top: 0; margin-bottom: 20px; }
-    .verse-text { font-size: 19px; line-height: 1.6; color: #222; font-style: italic; margin-bottom: 12px; }
+    .card { background: white; padding: 38px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); max-width: 480px; width: 100%; text-align: center; }
+    h1 { color: #1a2a6c; font-size: 20px; margin-top: 0; margin-bottom: 14px; letter-spacing: 0.5px; }
+    .theme-badge { display: inline-block; background: #fff3cd; color: #b21f1f; border: 1px solid #fdbb2d; font-size: 21px; font-weight: bold; padding: 10px 22px; border-radius: 50px; margin-bottom: 22px; }
+    .verse-text { font-size: 18px; line-height: 1.6; color: #222; font-style: italic; margin-bottom: 12px; }
     .verse-ref { font-size: 16px; font-weight: bold; color: #1a2a6c; margin-bottom: 28px; }
     button { background-color: #1a2a6c; color: white; border: none; padding: 12px 26px; font-size: 16px; border-radius: 8px; cursor: pointer; }
     button:hover { background-color: #2a3f9d; }
@@ -17,13 +18,37 @@
 <body>
 
   <div class="card">
-    <h1>✨ Happy New Year! ✨</h1>
+    <h1>✨ Happy New Year 2027! ✨</h1>
+    <div class="theme-badge" id="theme-display"></div>
     <p class="verse-text" id="verse-display"></p>
     <p class="verse-ref" id="ref-display"></p>
-    <button type="button" onclick="showRandomVerse()">Pick Another Verse</button>
+    <button type="button" onclick="showRandomBlessing()">Pick Another Blessing</button>
   </div>
 
   <script>
+    const themes = [
+      "A Year of Harvest",
+      "A Year of Prosperity",
+      "A Year of Love",
+      "A Year of New Beginnings",
+      "A Year of Peace",
+      "A Year of Open Doors",
+      "A Year of Restoration",
+      "A Year of Abundant Grace",
+      "A Year of Divine Favor",
+      "A Year of Strength & Courage",
+      "A Year of Breakthrough",
+      "A Year of Joy",
+      "A Year of Wisdom",
+      "A Year of Fruitfulness",
+      "A Year of Faithfulness",
+      "A Year of Answered Prayers",
+      "A Year of Overflow",
+      "A Year of Spiritual Growth",
+      "A Year of Victory",
+      "A Year of God's Presence"
+    ];
+
     const verses = [
       ["Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert.", "Isaiah 43:19"],
       ["The steadfast love of the LORD never ceases; His mercies never come to an end; they are new every morning; great is Your faithfulness.", "Lamentations 3:22-23"],
@@ -104,7 +129,7 @@
       ["Oh, taste and see that the LORD is good! Blessed is the man who takes refuge in Him!", "Psalm 34:8"],
       ["May He grant you your heart’s desire and fulfill all your plans!", "Psalm 20:4"],
       ["Blessed is the man who trusts in the LORD, whose trust is the LORD.", "Jeremiah 17:7"],
-            ["The LORD will fulfill his purpose for me; your steadfast love, O LORD, endures forever. Do not forsake the work of your hands.", "Psalm 138:8"],
+      ["The LORD will fulfill his purpose for me; your steadfast love, O LORD, endures forever. Do not forsake the work of your hands.", "Psalm 138:8"],
       ["And my God will supply every need of yours according to His riches in glory in Christ Jesus.", "Philippians 4:19"],
       ["The young lions suffer want and hunger; but those who seek the LORD lack no good thing.", "Psalm 34:10"],
       ["No weapon that is fashioned against you shall succeed.", "Isaiah 54:17"],
@@ -129,15 +154,16 @@
       ["The LORD will open to you His good treasury, the heavens, to give the rain to your land in its season and to bless all the work of your hands.", "Deuteronomy 28:12"]
     ];
 
-    function showRandomVerse() {
-      const i = Math.floor(Math.random() * verses.length);
-      document.getElementById("verse-display").textContent = "“" + verses[i][0] + "”";
-      document.getElementById("ref-display").textContent = "— " + verses[i][1];
+    function showRandomBlessing() {
+      const t = Math.floor(Math.random() * themes.length);
+      const v = Math.floor(Math.random() * verses.length);
+      document.getElementById("theme-display").textContent = "🌟 " + themes[t] + " 🌟";
+      document.getElementById("verse-display").textContent = "“" + verses[v][0] + "”";
+      document.getElementById("ref-display").textContent = "— " + verses[v][1];
     }
 
-    showRandomVerse();
+    showRandomBlessing();
   </script>
 
 </body>
 </html>
-
