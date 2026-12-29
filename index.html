@@ -104,33 +104,40 @@
       ["Oh, taste and see that the LORD is good! Blessed is the man who takes refuge in Him!", "Psalm 34:8"],
       ["May He grant you your heart’s desire and fulfill all your plans!", "Psalm 20:4"],
       ["Blessed is the man who trusts in the LORD, whose trust is the LORD.", "Jeremiah 17:7"],
-      ["The LORD will fulfill his purpose for me; your steadfast love, O LORD, endures forever. Do not forsake the work of your hands.", "Psalm 138:8"],
-["And my God will supply every need of yours according to His riches in glory in Christ Jesus.", "Philippians 4:19"],
-["The young lions suffer want and hunger; but those who seek the LORD lack no good thing.", "Psalm 34:10"],
-["No weapon that is fashioned against you shall succeed.", "Isaiah 54:17"],
-["And God is able to make all grace abound to you, so that having all sufficiency in all things at all times, you may abound in every good work.", "2 Corinthians 9:8"],
-["He who did not spare his own Son but gave Him up for us all, how will He not also with Him graciously give us all things?", "Romans 8:32"],
-["The LORD will keep you from all evil; he will keep your life. The LORD will keep your going out and your coming in from this time forth and forevermore.", "Psalm 121:7-8"],
-["When you pass through the waters, I will be with you; and through the rivers, they shall not overwhelm you.", "Isaiah 43:2"],
-["But they who wait for the LORD shall renew their strength; they shall mount up with wings like eagles.", "Isaiah 40:31"],
-["The LORD is my strength and my shield; in Him my heart trusts, and I am helped.", "Psalm 28:7"],
-["Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.", "Isaiah 41:10"],
-["The blessing of the LORD makes rich, and he adds no sorrow with it.", "Proverbs 10:22"],
-["The plans of the diligent lead surely to abundance.", "Proverbs 21:5"],
-["Honor the LORD with your wealth and with the firstfruits of all your produce.", "Proverbs 3:9-10"],
-["A slack hand causes poverty, but the hand of the diligent makes rich.", "Proverbs 10:4"],
-["You shall eat the fruit of the labor of your hands; you shall be blessed, and it shall be well with you.", "Psalm 128:2"],
-["For he satisfies the longing soul, and the hungry soul He fills with good things.", "Psalm 107:9"],
-["The reward for humility and fear of the LORD is riches and honor and life.", "Proverbs 22:4"],
-["Whoever brings blessing will be enriched, and one who waters will himself be watered.", "Proverbs 11:25"],
-["And the LORD blessed him, and the man became rich, and gained more and more until he became very wealthy.", "Genesis 26:12-13"],
-["I am the LORD your God, who teaches you to profit, who leads you in the way you should go.", "Isaiah 48:17"],
-["For I know the plans I have for you, declares the LORD, plans for welfare and not for evil.", "Jeremiah 29:11"],
-["The LORD will open to you His good treasury, the heavens, to give the rain to your land in its season and to bless all the work of your hands.", "Deuteronomy 28:12"]
-];
-function showRandomVerse() {
-const i = Math.floor(Math.random() * verses.length);
-document.getElementById("verse-display").textContent = "“" + verses[i][0] + "”";
-document.getElementById("ref-display").textContent = "— " + verses[i][1];
-}
-showRandomVerse();
+            ["The LORD will fulfill his purpose for me; your steadfast love, O LORD, endures forever. Do not forsake the work of your hands.", "Psalm 138:8"],
+      ["And my God will supply every need of yours according to His riches in glory in Christ Jesus.", "Philippians 4:19"],
+      ["The young lions suffer want and hunger; but those who seek the LORD lack no good thing.", "Psalm 34:10"],
+      ["No weapon that is fashioned against you shall succeed.", "Isaiah 54:17"],
+      ["And God is able to make all grace abound to you, so that having all sufficiency in all things at all times, you may abound in every good work.", "2 Corinthians 9:8"],
+      ["He who did not spare his own Son but gave Him up for us all, how will He not also with Him graciously give us all things?", "Romans 8:32"],
+      ["The LORD will keep you from all evil; he will keep your life. The LORD will keep your going out and your coming in from this time forth and forevermore.", "Psalm 121:7-8"],
+      ["When you pass through the waters, I will be with you; and through the rivers, they shall not overwhelm you.", "Isaiah 43:2"],
+      ["But they who wait for the LORD shall renew their strength; they shall mount up with wings like eagles.", "Isaiah 40:31"],
+      ["The LORD is my strength and my shield; in Him my heart trusts, and I am helped.", "Psalm 28:7"],
+      ["Fear not, for I am with you; be not dismayed, for I am your God; I will strengthen you, I will help you, I will uphold you with my righteous right hand.", "Isaiah 41:10"],
+      ["The blessing of the LORD makes rich, and he adds no sorrow with it.", "Proverbs 10:22"],
+      ["The plans of the diligent lead surely to abundance.", "Proverbs 21:5"],
+      ["Honor the LORD with your wealth and with the firstfruits of all your produce.", "Proverbs 3:9-10"],
+      ["A slack hand causes poverty, but the hand of the diligent makes rich.", "Proverbs 10:4"],
+      ["You shall eat the fruit of the labor of your hands; you shall be blessed, and it shall be well with you.", "Psalm 128:2"],
+      ["For he satisfies the longing soul, and the hungry soul He fills with good things.", "Psalm 107:9"],
+      ["The reward for humility and fear of the LORD is riches and honor and life.", "Proverbs 22:4"],
+      ["Whoever brings blessing will be enriched, and one who waters will himself be watered.", "Proverbs 11:25"],
+      ["And the LORD blessed him, and the man became rich, and gained more and more until he became very wealthy.", "Genesis 26:12-13"],
+      ["I am the LORD your God, who teaches you to profit, who leads you in the way you should go.", "Isaiah 48:17"],
+      ["For I know the plans I have for you, declares the LORD, plans for welfare and not for evil.", "Jeremiah 29:11"],
+      ["The LORD will open to you His good treasury, the heavens, to give the rain to your land in its season and to bless all the work of your hands.", "Deuteronomy 28:12"]
+    ];
+
+    function showRandomVerse() {
+      const i = Math.floor(Math.random() * verses.length);
+      document.getElementById("verse-display").textContent = "“" + verses[i][0] + "”";
+      document.getElementById("ref-display").textContent = "— " + verses[i][1];
+    }
+
+    showRandomVerse();
+  </script>
+
+</body>
+</html>
+
