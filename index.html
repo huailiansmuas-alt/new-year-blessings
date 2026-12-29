@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year Blessing</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    h1 {
+      color: #b21f1f;
+      font-size: 24px;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+    .verse-text {
+      font-size: 19px;
+      line-height: 1.6;
+      color: #222;
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+    .verse-ref {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1a2a6c;
+      margin-bottom: 28px;
+    }
+    button {
+      background-color: #1a2a6c;
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    button:hover {
+      background-color: #2a3f9d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>✨ Happy New Year! ✨</h1>
+    <p class="verse-text" id="verse-display">Loading your verse...</p>
+    <p class="verse-ref" id="ref-display"></p>
+    <button onclick="showRandomVerse()">Pick Another Verse</button>
+  </div>
+
+  <script>
+    const verses = [
+      { text: "“Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert.”", ref: "Isaiah 43:19" },
+      { text: "“The steadfast love of the LORD never ceases; His mercies never come to an end; they are new every morning; great is Your faithfulness.”", ref: "Lamentations 3:22-23" },
+      { text: "“Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come.”", ref: "2 Corinthians 5:17" },
+      { text: "“And I am sure of this, that He who began a good work in you will bring it to completion at the day of Jesus Christ.”", ref: "Philippians 1:6" },
+      { text: "“Create in me a clean heart, O God, and renew a right spirit within me.”", ref: "Psalm 51:10" },
+      { text: "“Forget the former things; do not dwell on the past. See, I am doing a new thing!”", ref: "Isaiah 43:18-19" },
+      { text: "“Jesus Christ is the same yesterday and today and forever.”", ref: "Hebrews 13:8" },
+      { text: "“He who calls you is faithful; He will surely do it.”", ref: "1 Thessalonians 5:24" },
+      { text: "“The LORD is good to those who wait for Him, to the soul who seeks Him.”", ref: "Lamentations 3:25" },
+      { text: "“The LORD is faithful in all His words and kind in all His works.”", ref: "Psalm 145:13" },
+      { text: "“Trust in the LORD with all your heart, and do not lean on your own understanding. In all your ways acknowledge Him, and He will make straight your paths.”", ref: "Proverbs 3:5-6" },
+      { text: "“Know therefore that the LORD your God is God, the faithful God who keeps covenant and steadfast love with those who love Him and keep His commandments, to a thousand generations.”", ref: "Deuteronomy 7:9" },
+      { text: "“Your word is a lamp to my feet and a light to my path.”", ref: "Psalm 119:105" },
+      { text: "“For where your treasure is, there your heart will be also.”", ref: "Matthew 6:21" },
+      { text: "“For I the LORD do not change; therefore you, O children of Jacob, are not consumed.”", ref: "Malachi 3:6" },
+      { text: "“The heart of man plans his way, but the LORD establishes his steps.”", ref: "Proverbs 16:9" },
+      { text: "“So teach us to number our days that we may get a heart of wisdom.”", ref: "Psalm 90:12" },
+      { text: "“Whatever you do, work heartily, as for the Lord and not for men.”", ref: "Colossians 3:23" },
+      { text: "“When a man’s ways please the LORD, He makes even his enemies to be at peace with him.”", ref: "Proverbs 16:7" },
+      { text: "“I will instruct you and teach you in the way you should go; I will counsel you with my eye upon you.”", ref: "Psalm 32:8" },
+      { text: "“Therefore let anyone who thinks that he stands take heed lest he fall.”", ref: "1 Corinthians 10:12" },
+      { text: "“Keep your heart with all vigilance, for from it flow the springs of life.”", ref: "Proverbs 4:23" },
+      { text: "“The steps of a man are established by the LORD, when he delights in His way.”", ref: "Psalm 37:23" },
+      { text: "“Set your minds on things that are above, not on things that are on earth.”", ref: "Colossians 3:2" },
+      { text: "“And your ear shall hear a word behind you, saying, ‘This is the way, walk in it,’ when you turn to the right or when you turn to the left.”", ref: "Isaiah 30:21" },
+      { text: "“And whatever you do, in word or deed, do everything in the name of the Lord Jesus, giving thanks to God the Father through Him.”", ref: "Colossians 3:17" },
+      { text: "“For all the promises of God find their yes in Him. That is why it is through Him that we utter our Amen to God for His glory.”", ref: "2 Corinthians 1:20" },
+      { text: "“Look carefully then how you walk, not as unwise but as wise, making the best use of the time, because the days are evil.”", ref: "Ephesians 5:15-16" },
+      { text: "“Let us not grow weary of doing good, for in due season we will reap, if we do not give up.”", ref: "Galatians 6:9" },
+      { text: "“Search me, O God, and know my heart! Try me and know my thoughts!”", ref: "Psalm 139:23" },
+      { text: "“Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.”", ref: "Romans 12:2" },
+      { text: "“Let no corrupting talk come out of your mouths, but only such as is good for building up, as fits the occasion, that it may give grace to those who hear.”", ref: "Ephesians 4:29" },
+      { text: "“Let every person be quick to hear, slow to speak, slow to anger.”", ref: "James 1:19" },
+      { text: "“A soft answer turns away wrath, but a harsh word stirs up anger.”", ref: "Proverbs 15:1" },
+      { text: "“Whoever guards his mouth preserves his life; he who opens wide his lips comes to ruin.”", ref: "Proverbs 13:3" },
+      { text: "“Death and life are in the power of the tongue, and those who love it will eat its fruits.”", ref: "Proverbs 18:21" },
+      { text: "“Let your speech always be gracious, seasoned with salt, so that you may know how you ought to answer each person.”", ref: "Colossians 4:6" },
+      { text: "“Let all bitterness and wrath and anger and clamor and slander be put away from you, along with all malice.”", ref: "Ephesians 4:31" },
+      { text: "“Whoever walks with the wise becomes wise, but the companion of fools will suffer harm.”", ref: "Proverbs 13:20" },
+      { text: "“Above all, keep loving one another earnestly, since love covers a multitude of sins.”", ref: "1 Peter 4:8" },
+      { text: "“Do not be deceived: ‘Bad company ruins good morals.’”", ref: "1 Corinthians 15:33" },
+      { text: "“A friend loves at all times, and a brother is born for adversity.”", ref: "Proverbs 17:17" },
+      { text: "“If possible, so far as it depends on you, live peaceably with all.”", ref: "Romans 12:18" },
+      { text: "“Pride goes before destruction, and a haughty spirit before a fall.”", ref: "Proverbs 16:18" },
+      { text: "“Let us not become conceited, provoking one another, envying one another.”", ref: "Galatians 5:26" },
+      { text: "“For what does it profit a man to gain the whole world and forfeit his soul?”", ref: "Mark 8:36" },
+      { text: "“Do nothing from selfish ambition or conceit, but in humility count others more significant than yourselves.”", ref: "Philippians 2:3" },
+      { text: "“For we brought nothing into the world, and we cannot take anything out of the world.”", ref: "1 Timothy 6:7" },
+      { text: "“But godliness with contentment is great gain.”", ref: "1 Timothy 6:6" },
+      { text: "“Test everything; hold fast what is good.”", ref: "1 Thessalonians 5:21" },
+      { text: "“Abstain from every form of evil.”", ref: "1 Thessalonians 5:22" },
+      { text: "“Keep yourselves from idols.”", ref: "1 John 5:21" },
+      { text: "“Flee youthful passions.”", ref: "2 Timothy 2:22" },
+      { text: "“Flee from sexual immorality.”", ref: "1 Corinthians 6:18" },
+      { text: "“Do not give the devil an opportunity.”", ref: "Ephesians 4:27" },
+      { text: "“Do not love the world or the things in the world.”", ref: "1 John 2:15" },
+      { text: "“Do not be anxious about anything.”", ref: "Philippians 4:6" },
+      { text: "“Fear not, for I am with you.”", ref: "Isaiah 41:10" },
+      { text: "“Cast all your anxieties on Him, because He cares for you.”", ref: "1 Peter 5:7" },
+      { text: "“The LORD is my light and my salvation; whom shall I fear?”", ref: "Psalm 27:1" },
+      { text: "“Be strong and courageous. Do not be frightened, and do not be dismayed.”", ref: "Joshua 1:9" },
+      { text: "“But seek first the kingdom of God and His righteousness.”", ref: "Matthew 6:33" },
+      { text: "“What is your life? For you are a mist that appears for a little time and then vanishes.”", ref: "James 4:14" },
+      { text: "“You cannot serve God and money.”", ref: "Matthew 6:24" },
+      { text: "“For we walk by faith, not by sight.”", ref: "2 Corinthians 5:7" },
+      { text: "“Pray without ceasing.”", ref: "1 Thessalonians 5:17" },
+      { text: "“Abide in me, and I in you.”", ref: "John 15:4" },
+      { text: "“Watch and pray that you may not enter into temptation.”", ref: "Matthew 26:41" },
